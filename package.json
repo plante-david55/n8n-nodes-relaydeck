@@ -1,0 +1,44 @@
+{
+  "name": "n8n-nodes-relaydeck",
+  "version": "1.0.0",
+  "description": "Official RelayDeck community node for n8n — pre-flight credit gating, atomic holds, signed run ingestion, human-in-the-loop approvals, client config, and runtime Vault secrets.",
+  "license": "MIT",
+  "author": "Calyro <support@calyro.io> (https://calyro.io)",
+  "homepage": "https://relaydeck.calyro.io/integrations/n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plante-david55/n8n-nodes-relaydeck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/plante-david55/n8n-nodes-relaydeck/issues"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "relaydeck",
+    "ai-automation",
+    "billing",
+    "client-portal"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/RelayDeckApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/RelayDeck/RelayDeck.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp src/nodes/RelayDeck/relaydeck.svg dist/nodes/RelayDeck/relaydeck.svg"
+  }
+}
